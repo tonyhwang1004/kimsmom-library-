@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김엄마관리형독서실 송도점 - 자료실</title>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FAF9F6;
+            --card-bg: #FFFFFF;
+            --primary: #2C5F2D;
+            --primary-light: #97BC62;
+            --accent: #D4A574;
+            --text: #2D2D2D;
+            --text-muted: #8B8B8B;
+            --border: #E8E6E3;
+            --shadow: 0 20px 60px rgba(44, 95, 45, 0.12);
+            --error: #D32F2F;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(44, 95, 45, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(151, 188, 98, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 80%, rgba(212, 165, 116, 0.06) 0%, transparent 50%);
+            animation: bgFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes bgFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(20px, -20px) rotate(1deg); }
+            66% { transform: translate(-10px, 10px) rotate(-1deg); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 460px;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 48px 36px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            text-align: center;
+            animation: cardIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes cardIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(145deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 32px;
+            box-shadow: 0 8px 24px rgba(44, 95, 45, 0.25);
+            animation: iconPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { box-shadow: 0 8px 24px rgba(44, 95, 45, 0.25); }
+            50% { box-shadow: 0 12px 32px rgba(44, 95, 45, 0.35); }
+        }
+
+        .title {
+            font-family: 'Gowun Batang', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            font-size: 15px;
+            font-family: inherit;
+            background: var(--bg);
+            color: var(--text);
+            outline: none;
+            transition: all 0.3s ease;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .input-group input::placeholder {
+            color: var(--text-muted);
+            letter-spacing: 0;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(44, 95, 45, 0.08);
+        }
+
+        .input-group input.error {
+            border-color: var(--error);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .error-msg {
+            color: var(--error);
+            font-size: 12px;
+            margin-top: 8px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .error-msg.show { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(145deg, var(--primary) 0%, #3a7a3b 100%);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(44, 95, 45, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .submit-btn:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .divider span {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #f0f7f0 0%, #f5f0eb 100%);
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .info-box strong {
+            color: var(--primary);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* 성공 화면 */
+        .success-screen {
+            display: none;
+            text-align: center;
+            animation: cardIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .success-screen.show { display: block; }
+        .login-screen.hide { display: none; }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, var(--primary-light), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+            animation: successBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes successBounce {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .redirect-msg {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 12px;
+        }
+
+        .countdown {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        @media (max-width: 480px) {
+            .card { padding: 36px 24px; }
+            .title { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="login-screen" id="loginScreen">
+                <div class="logo-icon">📚</div>
+                <div class="title">김엄마관리형독서실</div>
+                <div class="subtitle">송도점</div>
+                <div class="desc">학생 자료실에 접속하려면<br>비밀번호를 입력해주세요.</div>
+                
+                <div class="input-group">
+                    <input type="password" id="pwInput" placeholder="비밀번호 입력" autocomplete="off" onkeydown="if(event.key==='Enter')checkPassword()">
+                    <div class="error-msg" id="errorMsg">비밀번호가 틀렸습니다. 다시 시도해주세요.</div>
+                </div>
+                
+                <button class="submit-btn" onclick="checkPassword()">📂 자료실 입장</button>
+                
+                <div class="divider"><span>안내</span></div>
+                
+                <div class="info-box">
+                    <strong>📋 모의고사 대비</strong><br>
+                    과목별 핵심 개념 자료를 활용하세요.<br>
+                    비밀번호 문의: 김엄마관리형독서실 송도점
+                </div>
+            </div>
+            
+            <div class="success-screen" id="successScreen">
+                <div class="success-icon">✅</div>
+                <div class="title">인증 완료!</div>
+                <div class="desc">자료실로 이동합니다.</div>
+                <div class="redirect-msg"><span class="countdown" id="countdown">3</span>초 후 자동 이동...</div>
+            </div>
+        </div>
+        <div class="footer">© 2026 김엄마관리형독서실 송도점</div>
+    </div>
+
+    <script>
+        const CORRECT_PW = 'kimsmom';
+        const DRIVE_URL = 'https://drive.google.com/drive/folders/1nhw4ZkG3jaYPvGuAJeLqlQvNHZT-PYbr?usp=sharing';
+
+        function checkPassword() {
+            const input = document.getElementById('pwInput');
+            const errorMsg = document.getElementById('errorMsg');
+            
+            if (input.value === CORRECT_PW) {
+                document.getElementById('loginScreen').classList.add('hide');
+                document.getElementById('successScreen').classList.add('show');
+                
+                let count = 3;
+                const timer = setInterval(() => {
+                    count--;
+                    document.getElementById('countdown').textContent = count;
+                    if (count <= 0) {
+                        clearInterval(timer);
+                        window.location.href = DRIVE_URL;
+                    }
+                }, 1000);
+            } else {
+                input.classList.add('error');
+                errorMsg.classList.add('show');
+                setTimeout(() => {
+                    input.classList.remove('error');
+                }, 500);
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        document.getElementById('pwInput').focus();
+    </script>
+</body>
+</html>
